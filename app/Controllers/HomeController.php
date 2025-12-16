@@ -1,12 +1,16 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
-use App\Models\Employee;
+use App\Models\Trajet;
 
-class HomeController extends Controller {
-    public function index() {
-        $employees = Employee::all();
-        $this->render('home/index', ['employees' => $employees]);
+class HomeController
+{
+    public function index()
+    {
+        // Exemple : récupérer tous les trajets disponibles
+        $trajets = Trajet::getAvailableTrajets();
+
+        // Afficher la vue
+        require __DIR__ . '/../Views/home/index.php';
     }
 }
