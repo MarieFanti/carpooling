@@ -28,7 +28,7 @@ class User{
      public static function getByEmail(string $email)
      {
          $pdo = self::getConnection();
-        $stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email LIMIT 1");
+        $stmt = $pdo->prepare("SELECT * FROM employees WHERE email = :email LIMIT 1");
         $stmt->execute(['email' => $email]);
         return $stmt->fetch();
      }

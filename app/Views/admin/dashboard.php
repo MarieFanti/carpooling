@@ -1,6 +1,7 @@
-<h1>Tableau de bord Admin</h1>
+<h1>Admin Dashboard</h1>
+
 <ul>
-    <li><a href="index.php?page=admin_users">Gérer les utilisateurs</a></li>
-    <li><a href="index.php?page=admin_agencies">Gérer les agences</a></li>
-    <li><a href="index.php?page=admin_trajets">Gérer les trajets</a></li>
+    <li><a href="index.php?page=admin_users">Manage Users</a></li>
+    <li><a href="index.php?page=admin_agencies">Manage Agencies</a></li>
+    <li><a href="index.php?page=admin_trips">Manage Trips</a></li>
 </ul>

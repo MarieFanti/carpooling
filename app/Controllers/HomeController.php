@@ -1,16 +1,21 @@
 <?php
+
 namespace App\Controllers;
 
-use App\Models\Trajet;
+use App\Models\Trip;
 
+/**
+ * Class HomeController
+ * Page d'accueil publique
+ */
 class HomeController
 {
-    public function index()
+    public function index(): void
     {
-        // Exemple : récupérer tous les trajets disponibles
-        $trajets = Trajet::getAvailableTrajets();
+        // Récupération des trajets futurs avec noms des agences et infos contact
+       $trips = Trip::getAvailableTripsWithNames();
 
-        // Afficher la vue
+        // Affichage de la vue
         require __DIR__ . '/../Views/home/index.php';
     }
 }
