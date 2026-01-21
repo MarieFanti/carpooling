@@ -33,10 +33,21 @@ class User{
         return $stmt->fetch();
      }
 
-      public static function getAll()
-    {
-        $pdo = self::getConnection();
-        $stmt = $pdo->query("SELECT id, prenom, nom, email, role FROM users ORDER BY nom ASC");
-        return $stmt->fetchAll();
-    }
+      public static function getAll(): array
+{
+    $pdo = self::getConnection();
+
+    $stmt = $pdo->query("
+        SELECT 
+            id,
+            firstname,
+            lastname,
+            email,
+            role
+        FROM employees
+        ORDER BY lastname ASC
+    ");
+
+    return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+}
 }

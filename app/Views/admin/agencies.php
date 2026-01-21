@@ -1,22 +1,40 @@
-<h2>Agencies List</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Agences</h2>
+    <a href="index.php?page=admin-agency-create" class="btn btn-primary btn-sm">Créer une agence</a>
+</div>
 
-<a href="index.php?page=admin_save_agency" class="btn btn-success mb-3">Add Agency</a>
+<?php if (empty($agencies)): ?>
+    <div class="alert alert-info">Aucune agence.</div>
+<?php else: ?>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Ville</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($agencies as $a): ?>
+                <tr>
+                    <td><?= (int)$a['id'] ?></td>
+                    <td><?= htmlspecialchars($a['city']) ?></td>
+                    <td class="text-end">
+                        <a class="btn btn-outline-secondary btn-sm"
+                           href="index.php?page=admin-agency-edit&id=<?= (int)$a['id'] ?>">
+                            Modifier
+                        </a>
+                        <a class="btn btn-outline-danger btn-sm"
+                           href="index.php?page=admin-agency-delete&id=<?= (int)$a['id'] ?>"
+                           onclick="return confirm('Supprimer cette agence ?');">
+                            Supprimer
+                        </a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>
 
-<table class="table table-bordered">
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Actions</th>
-    </tr>
-
-    <?php foreach ($agencies as $agency): ?>
-        <tr>
-            <td><?= (int)$agency['id'] ?></td>
-            <td><?= htmlspecialchars($agency['name']) ?></td>
-            <td>
-                <a href="index.php?page=admin_save_agency&id=<?= (int)$agency['id'] ?>" class="btn btn-primary btn-sm">Edit</a>
-                <a href="index.php?page=admin_delete_agency&id=<?= (int)$agency['id'] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete this agency?')">Delete</a>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-</table>

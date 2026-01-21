@@ -4,10 +4,6 @@ namespace App\Controllers;
 
 use App\Models\Trip;
 
-/**
- * Class HomeController
- * Page d'accueil publique
- */
 class HomeController
 {
     public function index(): void

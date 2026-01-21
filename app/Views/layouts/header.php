@@ -1,61 +1,69 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container-fluid">
+<?php
+$user = $_SESSION['user'] ?? null;
+$isLoggedIn = isset($user);
 
-        <a class="navbar-brand" href="index.php?page=home">
-            Carpooling
+$role = strtolower(trim((string)($user['role'] ?? '')));
+$isAdmin = $isLoggedIn && ($role === 'admin');
+?>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+    <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand fw-semibold" href="index.php?page=<?= $isAdmin ? 'admin-dashboard' : 'home' ?>">
+            Touche pas au Klaxon
         </a>
 
-        <div class="collapse navbar-collapse show">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+        <!-- Burger -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                <?php if (isset($_SESSION['user'])): ?>
+        <div class="collapse navbar-collapse" id="mainNavbar">
 
-                    <li class="nav-item me-3">
-                        Bonjour <?= htmlspecialchars($_SESSION['user']['firstname']) ?>
-                    </li>
+            <?php if (!$isLoggedIn): ?>
+                <!-- Guest -->
+                <div class="ms-auto">
+                    <a class="btn btn-primary btn-sm" href="index.php?page=login">Connexion</a>
+                </div>
 
+            <?php elseif ($isAdmin): ?>
+                <!-- Admin -->
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php?page=home">Home</a>
+                        <a class="nav-link" href="index.php?page=admin-dashboard">Tableau de bord</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php?page=trips">Trips</a>
+                        <a class="nav-link" href="index.php?page=users">Utilisateurs</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php?page=profile">Profile</a>
+                        <a class="nav-link" href="index.php?page=admin-agencies">Agences</a>
                     </li>
-
-                    <li class="nav-item ms-2">
-                        <a href="index.php?page=trip_create" class="btn btn-success btn-sm">
-                            Proposer un trajet
-                        </a>
-                    </li>
-
-                    <?php if ($_SESSION['user']['role'] === 'admin'): ?>
-                        <li class="nav-item ms-2">
-                            <a class="nav-link" href="index.php?page=dashboard">Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.php?page=users">Users</a>
-                        </li>
-                    <?php endif; ?>
-
-                    <li class="nav-item ms-3">
-                        <a class="nav-link text-danger" href="index.php?page=logout">
-                            Logout
-                        </a>
-                    </li>
-
-                <?php else: ?>
-
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php?page=login">Login</a>
+                        <a class="nav-link" href="index.php?page=admin-trips">Trajets</a>
                     </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-outline-danger btn-sm" href="index.php?page=logout">Déconnexion</a>
+                    </li>
+                </ul>
 
-                <?php endif; ?>
+            <?php else: ?>
+                <!-- User -->
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item">
+                        <a class="btn btn-success btn-sm" href="index.php?page=trip-create">Proposer un trajet</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="navbar-text">
+                            <?= htmlspecialchars(($user['firstname'] ?? '') . ' ' . ($user['lastname'] ?? '')) ?>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-danger btn-sm" href="index.php?page=logout">Déconnexion</a>
+                    </li>
+                </ul>
+            <?php endif; ?>
 
-            </ul>
         </div>
     </div>
 </nav>

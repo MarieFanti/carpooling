@@ -45,28 +45,26 @@ class Trip
     }
 
     public static function update(int $id, array $data): bool
-    {
-        $stmt = self::getDB()->prepare("
-            UPDATE trips SET
-                departure_agency_id = :departure_agency_id,
-                arrival_agency_id   = :arrival_agency_id,
-                departure_datetime  = :departure_datetime,
-                arrival_datetime    = :arrival_datetime,
-                total_seats         = :total_seats,
-                available_seats     = :available_seats
-            WHERE id = :id
-        ");
+{
+    $stmt = self::getDB()->prepare("
+        UPDATE trips SET
+            departure_agency_id = :departure_agency_id,
+            arrival_agency_id   = :arrival_agency_id,
+            departure_datetime  = :departure_datetime,
+            arrival_datetime    = :arrival_datetime,
+            total_seats         = :total_seats
+        WHERE id = :id
+    ");
 
-        return $stmt->execute([
-            'departure_agency_id' => $data['departure_agency_id'],
-            'arrival_agency_id'   => $data['arrival_agency_id'],
-            'departure_datetime'  => $data['departure_datetime'],
-            'arrival_datetime'    => $data['arrival_datetime'],
-            'total_seats'         => $data['total_seats'],
-            'available_seats'     => $data['available_seats'],
-            'id'                  => $id,
-        ]);
-    }
+    return $stmt->execute([
+        'departure_agency_id' => $data['departure_agency_id'],
+        'arrival_agency_id'   => $data['arrival_agency_id'],
+        'departure_datetime'  => $data['departure_datetime'],
+        'arrival_datetime'    => $data['arrival_datetime'],
+        'total_seats'         => $data['total_seats'],
+        'id'                  => $id,
+    ]);
+}
 
     public static function delete(int $id): bool
     {
@@ -128,16 +126,15 @@ class Trip
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public static function getAvailableTripsWithNames(): array
+ public static function getAvailableTripsWithNames(): array
 {
-    $db = self::getDB();
-
-    $sql = "
-        SELECT 
+    $stmt = self::getDB()->prepare("
+        SELECT
             t.id,
             t.departure_datetime,
             t.arrival_datetime,
             t.available_seats,
+            t.author_id,
 
             dep.city AS departure_agency_name,
             arr.city AS arrival_agency_name
@@ -145,13 +142,45 @@ class Trip
         FROM trips t
         JOIN agencies dep ON dep.id = t.departure_agency_id
         JOIN agencies arr ON arr.id = t.arrival_agency_id
+
         WHERE t.available_seats > 0
           AND t.departure_datetime >= NOW()
-        ORDER BY t.departure_datetime ASC
-    ";
 
-    $stmt = $db->query($sql);
+        ORDER BY t.departure_datetime ASC
+    ");
+
+    $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+public static function getAllWithNames(): array
+{
+    $stmt = self::getDB()->prepare("
+        SELECT
+            t.id,
+            t.departure_datetime,
+            t.arrival_datetime,
+            t.total_seats,
+            t.available_seats,
+            t.author_id,
+
+            dep.city AS departure_agency_name,
+            arr.city AS arrival_agency_name,
+
+            e.firstname AS contact_first_name,
+            e.lastname  AS contact_last_name,
+            e.email     AS contact_email,
+            e.phone     AS contact_phone
+
+        FROM trips t
+        JOIN agencies dep ON dep.id = t.departure_agency_id
+        JOIN agencies arr ON arr.id = t.arrival_agency_id
+        JOIN employees e  ON e.id = t.contact_person_id
+
+        ORDER BY t.departure_datetime ASC
+    ");
+
+    $stmt->execute();
+    return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+}
 }
