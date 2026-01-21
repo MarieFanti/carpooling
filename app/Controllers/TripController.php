@@ -59,7 +59,8 @@ class TripController
             }
         }
 
-        require __DIR__ . '/../Views/trip/create.php';
+        $view = __DIR__ . '/../Views/trip/create.php';
+        require __DIR__ . '/../Views/layout.php';
     }
 
     /* =======================
@@ -81,7 +82,8 @@ class TripController
             exit;
         }
 
-        require __DIR__ . '/../Views/trip/details.php';
+        $view = __DIR__ . '/../Views/trip/create.php';
+        require __DIR__ . '/../Views/layout.php';
     }
 
     /* =======================
@@ -136,7 +138,8 @@ class TripController
             }
         }
 
-        require __DIR__ . '/../Views/trip/edit.php';
+        $view = __DIR__ . '/../Views/trip/create.php';
+        require __DIR__ . '/../Views/layout.php';
     }
 
     /* =======================

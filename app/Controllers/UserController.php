@@ -31,7 +31,8 @@ class UserController
             $error = "Email ou mot de passe incorrect";
         }
 
-        require __DIR__ . '/../Views/user/login.php';
+        $view = __DIR__ . '/../Views/user/login.php';
+        require __DIR__ . '/../Views/layout.php';
     }
 
     public function logout()
@@ -46,7 +47,8 @@ class UserController
         $this->requireLogin();
         $user = $_SESSION['user'];
 
-        require __DIR__ . '/../Views/user/profile.php';
+        $view = __DIR__ . '/../Views/user/login.php';
+        require __DIR__ . '/../Views/layout.php';
     }
 
     private function requireLogin()

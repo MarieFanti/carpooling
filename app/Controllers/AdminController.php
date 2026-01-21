@@ -6,13 +6,15 @@ class AdminController
     public function dashboard()
     {
         $this->requireAdmin();
-        require __DIR__ . '/../Views/admin/dashboard.php';
+        $view = __DIR__ . '/../Views/admin/dashboard.php';
+        require __DIR__ . '/../Views/layout.php';
     }
 
     public function users()
     {
         $this->requireAdmin();
-        require __DIR__ . '/../Views/admin/users.php';
+        $view = __DIR__ . '/../Views/admin/users.php';
+        require __DIR__ . '/../Views/layout.php';
     }
 
     private function requireAdmin()

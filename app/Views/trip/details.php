@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Trip Details</title>
-    <link href="../../public/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<?php require __DIR__ . '/../layouts/header.php'; ?>
+
 
 <div class="container mt-5" style="max-width: 600px;">
     <h2>Trip Details</h2>
@@ -26,6 +18,5 @@
     <p><strong>Phone:</strong> <?= htmlspecialchars($trip['contact_phone'] ?? '') ?></p>
 </div>
 
-<?php require __DIR__ . '/../layouts/footer.php'; ?>
 </body>
 </html>

@@ -12,10 +12,9 @@ class HomeController
 {
     public function index(): void
     {
-        // Récupération des trajets futurs avec noms des agences et infos contact
-       $trips = Trip::getAvailableTripsWithNames();
+        $trips = Trip::getAvailableTripsWithNames();
 
-        // Affichage de la vue
-        require __DIR__ . '/../Views/home/index.php';
+        $view = __DIR__ . '/../Views/home/index.php';
+        require __DIR__ . '/../Views/layout.php';
     }
 }
