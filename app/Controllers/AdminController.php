@@ -5,8 +5,12 @@ use App\Models\Agency;
 use App\Models\Trip;
 use App\Models\User;
 
+/**
+ * Contrôleur Admin : pages et actions réservées aux administrateurs.
+ */
 class AdminController
 {
+    /** Affiche le tableau de bord admin. */
     public function dashboard(): void
     {
         $this->requireAdmin();
@@ -14,15 +18,16 @@ class AdminController
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Liste les utilisateurs (lecture seule). */
     public function users(): void
     {
         $this->requireAdmin();
-        // Si tu as déjà un modèle User avec getAll(), garde-le. Sinon adapte.
-        $users = User::getAll(); // doit renvoyer la liste employees
+        $users = User::getAll();
         $view = __DIR__ . '/../Views/admin/users.php';
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Liste les agences. */
     public function agencies(): void
     {
         $this->requireAdmin();
@@ -31,6 +36,7 @@ class AdminController
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Crée une agence (GET formulaire / POST création). */
     public function agencyCreate(): void
     {
         $this->requireAdmin();
@@ -57,6 +63,7 @@ class AdminController
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Modifie une agence (GET formulaire / POST modification). */
     public function agencyEdit(): void
     {
         $this->requireAdmin();
@@ -95,13 +102,13 @@ class AdminController
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Supprime une agence. */
     public function agencyDelete(): void
     {
         $this->requireAdmin();
 
         $id = (int)($_GET['id'] ?? 0);
         if ($id > 0) {
-            // Optionnel : empêcher suppression si agence utilisée par un trajet (FK).
             Agency::delete($id);
         }
 
@@ -109,15 +116,17 @@ class AdminController
         exit;
     }
 
+    /** Liste tous les trajets (admin). */
     public function trips(): void
     {
         $this->requireAdmin();
 
-        $trips = Trip::getAllWithNames(); // on l’ajoute dans Trip model
+        $trips = Trip::getAllWithNames();
         $view = __DIR__ . '/../Views/admin/trips.php';
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Supprime un trajet (admin). */
     public function tripDelete(): void
     {
         $this->requireAdmin();
@@ -131,18 +140,19 @@ class AdminController
         exit;
     }
 
-   private function requireAdmin(): void
-{
-    if (!isset($_SESSION['user'])) {
-        header('Location: index.php?page=login');
-        exit;
-    }
+    /** Vérifie que l'utilisateur connecté est administrateur, sinon redirige vers login. */
+    private function requireAdmin(): void
+    {
+        if (!isset($_SESSION['user'])) {
+            header('Location: index.php?page=login');
+            exit;
+        }
 
-    $role = strtolower(trim((string)($_SESSION['user']['role'] ?? '')));
+        $role = strtolower(trim((string)($_SESSION['user']['role'] ?? '')));
 
-    if ($role !== 'admin') {
-        header('Location: index.php?page=login');
-        exit;
+        if ($role !== 'admin') {
+            header('Location: index.php?page=login');
+            exit;
+        }
     }
-}
 }

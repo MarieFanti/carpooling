@@ -1,4 +1,8 @@
 <?php
+/** @var string $mode */
+/** @var array<int, string> $errors */
+/** @var string $city */
+
 $title = ($mode === 'edit') ? 'Modifier une agence' : 'Créer une agence';
 ?>
 
@@ -16,7 +20,7 @@ $title = ($mode === 'edit') ? 'Modifier une agence' : 'Créer une agence';
     <div class="mb-3">
         <label class="form-label">Ville</label>
         <input type="text" name="city" class="form-control"
-               value="<?= htmlspecialchars($city ?? '') ?>" required>
+               value="<?= htmlspecialchars($city) ?>" required>
     </div>
 
     <button type="submit" class="btn btn-primary">

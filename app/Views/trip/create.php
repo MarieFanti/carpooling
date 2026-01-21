@@ -1,3 +1,8 @@
+<?php
+/** @var array<int, array<string, mixed>> $agencies */
+/** @var array<int, string> $errors */
+?>
+
 <h2>Create a New Trip</h2>
 
 <?php if (!empty($errors)): ?>

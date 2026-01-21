@@ -3,9 +3,13 @@ namespace App\Controllers;
 
 use App\Models\User;
 
+/**
+ * Contrôleur User : authentification (login/logout) et profil.
+ */
 class UserController
 {
-    public function login()
+    /** Affiche / traite le formulaire de connexion. */
+    public function login(): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -35,23 +39,27 @@ class UserController
         require __DIR__ . '/../Views/layout.php';
     }
 
-    public function logout()
+    /** Déconnecte l'utilisateur et redirige vers l'accueil. */
+    public function logout(): void
     {
         session_destroy();
         header('Location: index.php?page=home');
         exit;
     }
 
-    public function profile()
+    /** Affiche la page profil (utilisateur connecté). */
+    public function profile(): void
     {
         $this->requireLogin();
         $user = $_SESSION['user'];
 
-        $view = __DIR__ . '/../Views/user/login.php';
+        // ✅ Correction : afficher la vue profile, pas login
+        $view = __DIR__ . '/../Views/user/profile.php';
         require __DIR__ . '/../Views/layout.php';
     }
 
-    private function requireLogin()
+    /** Vérifie que l'utilisateur est connecté, sinon redirige vers login. */
+    private function requireLogin(): void
     {
         if (!isset($_SESSION['user'])) {
             header('Location: index.php?page=login');

@@ -5,8 +5,12 @@ namespace App\Controllers;
 use App\Models\Trip;
 use App\Models\Agency;
 
+/**
+ * Contrôleur Trip : création, affichage, modification et suppression des trajets.
+ */
 class TripController
 {
+    /** Vérifie la connexion, sinon redirige vers login. */
     private function requireLogin(): void
     {
         if (!isset($_SESSION['user'])) {
@@ -15,6 +19,7 @@ class TripController
         }
     }
 
+    /** Crée un trajet (GET formulaire / POST création). */
     public function create(): void
     {
         $this->requireLogin();
@@ -39,8 +44,8 @@ class TripController
             }
 
             if ($data['departure_datetime'] > $data['arrival_datetime']) {
-            $errors[] = "Arrival must be after departure or equal to departure.";
-}
+                $errors[] = "Arrival must be after departure or equal to departure.";
+            }
 
             if ($data['total_seats'] <= 0) {
                 $errors[] = "Total seats must be greater than 0.";
@@ -57,6 +62,7 @@ class TripController
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Affiche les détails d’un trajet. */
     public function details(): void
     {
         $id = (int)($_GET['id'] ?? 0);
@@ -75,6 +81,7 @@ class TripController
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Modifie un trajet (auteur ou admin). */
     public function edit(): void
     {
         $this->requireLogin();
@@ -112,8 +119,8 @@ class TripController
             }
 
             if ($data['departure_datetime'] > $data['arrival_datetime']) {
-            $errors[] = "Arrival must be after departure or equal to departure.";
-}
+                $errors[] = "Arrival must be after departure or equal to departure.";
+            }
 
             if ($data['total_seats'] <= 0) {
                 $errors[] = "Total seats must be greater than 0.";
@@ -130,6 +137,7 @@ class TripController
         require __DIR__ . '/../Views/layout.php';
     }
 
+    /** Supprime un trajet (auteur ou admin). */
     public function delete(): void
     {
         $this->requireLogin();
@@ -149,34 +157,4 @@ class TripController
         header('Location: index.php?page=home');
         exit;
     }
-
-    public static function getAllWithNames(): array
-{
-    $stmt = self::getDB()->prepare("
-        SELECT
-            t.id,
-            t.departure_datetime,
-            t.arrival_datetime,
-            t.total_seats,
-            t.available_seats,
-            t.author_id,
-
-            dep.city AS departure_agency_name,
-            arr.city AS arrival_agency_name,
-
-            e.firstname AS contact_first_name,
-            e.lastname  AS contact_last_name,
-            e.email     AS contact_email,
-            e.phone     AS contact_phone
-
-        FROM trips t
-        JOIN agencies dep ON dep.id = t.departure_agency_id
-        JOIN agencies arr ON arr.id = t.arrival_agency_id
-        JOIN employees e  ON e.id = t.contact_person_id
-
-        ORDER BY t.departure_datetime ASC
-    ");
-    $stmt->execute();
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
 }

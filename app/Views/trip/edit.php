@@ -1,3 +1,9 @@
+<?php
+/** @var array<int, array<string, mixed>> $agencies */
+/** @var array<string, mixed> $trip */
+/** @var array<int, string> $errors */
+?>
+
 <div class="mt-5" style="max-width: 600px;">
     <h2>Edit Trip</h2>
 

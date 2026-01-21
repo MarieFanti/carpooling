@@ -1,3 +1,5 @@
+<?php /** @var array<int, array<string, mixed>> $agencies */ ?>
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="mb-0">Agences</h2>
     <a href="index.php?page=admin-agency-create" class="btn btn-primary btn-sm">Créer une agence</a>
@@ -19,7 +21,7 @@
             <?php foreach ($agencies as $a): ?>
                 <tr>
                     <td><?= (int)$a['id'] ?></td>
-                    <td><?= htmlspecialchars($a['city']) ?></td>
+                    <td><?= htmlspecialchars((string)($a['city'] ?? '')) ?></td>
                     <td class="text-end">
                         <a class="btn btn-outline-secondary btn-sm"
                            href="index.php?page=admin-agency-edit&id=<?= (int)$a['id'] ?>">
@@ -37,4 +39,3 @@
         </table>
     </div>
 <?php endif; ?>
-

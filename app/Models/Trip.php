@@ -24,6 +24,10 @@ class Trip
         return self::$db;
     }
 
+
+    /**
+    * @param array<string, mixed> $data
+    */
     public static function create(array $data): bool
     {
         $stmt = self::getDB()->prepare("
@@ -44,6 +48,10 @@ class Trip
         ]);
     }
 
+
+    /**
+    * @param array<string, mixed> $data
+    */
     public static function update(int $id, array $data): bool
 {
     $stmt = self::getDB()->prepare("
@@ -72,13 +80,19 @@ class Trip
         return $stmt->execute(['id' => $id]);
     }
 
-    public static function getById(int $id)
+    /**
+ * @return array<string, mixed>|null
+ */
+    public static function getById(int $id): ?array
     {
         $stmt = self::getDB()->prepare("SELECT * FROM trips WHERE id = :id");
         $stmt->execute(['id' => $id]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    /**
+ * @return array<string, mixed>|null
+ */
    public static function getByIdWithNames(int $id): ?array
 {
     $db = self::getDB();
@@ -111,6 +125,9 @@ class Trip
     return $trip ?: null;
 }
 
+    /**
+ * @return array<int, array<string, mixed>>
+ */
     public static function getAvailableTrips(): array
     {
         $stmt = self::getDB()->query("
@@ -126,8 +143,12 @@ class Trip
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
- public static function getAvailableTripsWithNames(): array
-{
+
+    /**
+    * @return array<int, array<string, mixed>>
+    */
+    public static function getAvailableTripsWithNames(): array
+    {
     $stmt = self::getDB()->prepare("
         SELECT
             t.id,
@@ -153,6 +174,9 @@ class Trip
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+/**
+ * @return array<int, array<string, mixed>>
+ */
 public static function getAllWithNames(): array
 {
     $stmt = self::getDB()->prepare("
