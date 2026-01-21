@@ -1,29 +1,48 @@
-<h2>Trips List</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Trajets (admin)</h2>
+</div>
 
-<table class="table table-bordered">
-    <tr>
-        <th>ID</th>
-        <th>Departure</th>
-        <th>Arrival</th>
-        <th>Departure Date</th>
-        <th>Arrival Date</th>
-        <th>Available Seats</th>
-        <th>Contact</th>
-        <th>Actions</th>
-    </tr>
-
-    <?php foreach ($trips as $trip): ?>
-        <tr>
-            <td><?= (int)$trip['id'] ?></td>
-            <td><?= htmlspecialchars($trip['departure_agency_name'] ?? 'Unknown') ?></td>
-            <td><?= htmlspecialchars($trip['arrival_agency_name'] ?? 'Unknown') ?></td>
-            <td><?= htmlspecialchars($trip['departure_datetime']) ?></td>
-            <td><?= htmlspecialchars($trip['arrival_datetime']) ?></td>
-            <td><?= (int)$trip['available_seats'] ?></td>
-            <td><?= htmlspecialchars($trip['contact_first_name'] . ' ' . $trip['contact_last_name']) ?></td>
-            <td>
-                <a href="index.php?page=admin_delete_trip&id=<?= (int)$trip['id'] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete this trip?')">Delete</a>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-</table>
+<?php if (empty($trips)): ?>
+    <div class="alert alert-info">Aucun trajet.</div>
+<?php else: ?>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Départ</th>
+                <th>Arrivée</th>
+                <th>Dates</th>
+                <th>Places</th>
+                <th>Contact</th>
+                <th class="text-end">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($trips as $t): ?>
+                <tr>
+                    <td><?= htmlspecialchars($t['departure_agency_name']) ?></td>
+                    <td><?= htmlspecialchars($t['arrival_agency_name']) ?></td>
+                    <td>
+                        <div><strong>Dep:</strong> <?= htmlspecialchars($t['departure_datetime']) ?></div>
+                        <div><strong>Arr:</strong> <?= htmlspecialchars($t['arrival_datetime']) ?></div>
+                    </td>
+                    <td>
+                        <?= (int)$t['available_seats'] ?> / <?= (int)$t['total_seats'] ?>
+                    </td>
+                    <td>
+                        <div><?= htmlspecialchars(($t['contact_first_name'] ?? '') . ' ' . ($t['contact_last_name'] ?? '')) ?></div>
+                        <div class="small text-muted"><?= htmlspecialchars($t['contact_email'] ?? '') ?></div>
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-outline-danger btn-sm"
+                           href="index.php?page=admin-trip-delete&id=<?= (int)$t['id'] ?>"
+                           onclick="return confirm('Supprimer ce trajet ?');">
+                            Supprimer
+                        </a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>

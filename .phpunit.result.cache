@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"SanityTest::testPhpunitRuns":0.001,"AgencyWriteTest::testCreateUpdateDeleteAgency":0.108,"TripWriteTest::testCreateUpdateDeleteTrip":0.037}}

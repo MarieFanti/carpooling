@@ -5,11 +5,12 @@ namespace App\Controllers;
 use App\Models\Trip;
 use App\Models\Agency;
 
+/**
+ * Contrôleur Trip : création, affichage, modification et suppression des trajets.
+ */
 class TripController
 {
-    /* =======================
-       MÉTHODE DE SÉCURITÉ
-       ======================= */
+    /** Vérifie la connexion, sinon redirige vers login. */
     private function requireLogin(): void
     {
         if (!isset($_SESSION['user'])) {
@@ -18,9 +19,7 @@ class TripController
         }
     }
 
-    /* =======================
-       CREATE
-       ======================= */
+    /** Crée un trajet (GET formulaire / POST création). */
     public function create(): void
     {
         $this->requireLogin();
@@ -44,8 +43,8 @@ class TripController
                 $errors[] = "Departure and arrival agencies must be different.";
             }
 
-            if ($data['departure_datetime'] >= $data['arrival_datetime']) {
-                $errors[] = "Arrival must be after departure.";
+            if ($data['departure_datetime'] > $data['arrival_datetime']) {
+                $errors[] = "Arrival must be after departure or equal to departure.";
             }
 
             if ($data['total_seats'] <= 0) {
@@ -63,32 +62,26 @@ class TripController
         require __DIR__ . '/../Views/layout.php';
     }
 
-    /* =======================
-       DETAILS (PUBLIC)
-       ======================= */
+    /** Affiche les détails d’un trajet. */
     public function details(): void
     {
         $id = (int)($_GET['id'] ?? 0);
-
         if ($id === 0) {
             header('Location: index.php?page=home');
             exit;
         }
 
         $trip = Trip::getByIdWithNames($id);
-
         if (!$trip) {
             header('Location: index.php?page=home');
             exit;
         }
 
-        $view = __DIR__ . '/../Views/trip/create.php';
+        $view = __DIR__ . '/../Views/trip/details.php';
         require __DIR__ . '/../Views/layout.php';
     }
 
-    /* =======================
-       EDIT
-       ======================= */
+    /** Modifie un trajet (auteur ou admin). */
     public function edit(): void
     {
         $this->requireLogin();
@@ -101,7 +94,10 @@ class TripController
 
         $trip = Trip::getByIdWithNames($id);
 
-        if (!$trip || $trip['author_id'] !== $_SESSION['user']['id']) {
+        $isOwner = ($trip && $trip['author_id'] === $_SESSION['user']['id']);
+        $isAdmin = ($_SESSION['user']['role'] === 'admin');
+
+        if (!$trip || (!$isOwner && !$isAdmin)) {
             echo "Access denied.";
             exit;
         }
@@ -111,20 +107,19 @@ class TripController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data = [
-                'departure_agency_id' => (int)$_POST['departure_agency_id'],
-                'arrival_agency_id'   => (int)$_POST['arrival_agency_id'],
-                'departure_datetime'  => $_POST['departure_datetime'],
-                'arrival_datetime'    => $_POST['arrival_datetime'],
-                'total_seats'         => (int)$_POST['total_seats'],
-                'available_seats'     => (int)$_POST['total_seats'],
+                'departure_agency_id' => (int)($_POST['departure_agency_id'] ?? 0),
+                'arrival_agency_id'   => (int)($_POST['arrival_agency_id'] ?? 0),
+                'departure_datetime'  => $_POST['departure_datetime'] ?? '',
+                'arrival_datetime'    => $_POST['arrival_datetime'] ?? '',
+                'total_seats'         => (int)($_POST['total_seats'] ?? 0),
             ];
 
             if ($data['departure_agency_id'] === $data['arrival_agency_id']) {
                 $errors[] = "Departure and arrival agencies must be different.";
             }
 
-            if ($data['departure_datetime'] >= $data['arrival_datetime']) {
-                $errors[] = "Arrival must be after departure.";
+            if ($data['departure_datetime'] > $data['arrival_datetime']) {
+                $errors[] = "Arrival must be after departure or equal to departure.";
             }
 
             if ($data['total_seats'] <= 0) {
@@ -138,13 +133,11 @@ class TripController
             }
         }
 
-        $view = __DIR__ . '/../Views/trip/create.php';
+        $view = __DIR__ . '/../Views/trip/edit.php';
         require __DIR__ . '/../Views/layout.php';
     }
 
-    /* =======================
-       DELETE
-       ======================= */
+    /** Supprime un trajet (auteur ou admin). */
     public function delete(): void
     {
         $this->requireLogin();
@@ -157,7 +150,7 @@ class TripController
 
         $trip = Trip::getByIdWithNames($id);
 
-        if ($trip && $trip['author_id'] === $_SESSION['user']['id']) {
+        if ($trip && ($trip['author_id'] === $_SESSION['user']['id'] || $_SESSION['user']['role'] === 'admin')) {
             Trip::delete($id);
         }
 

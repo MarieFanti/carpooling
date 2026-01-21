@@ -5,11 +5,11 @@ namespace App\Controllers;
 use App\Models\Trip;
 
 /**
- * Class HomeController
- * Page d'accueil publique
+ * Contrôleur Home : page d’accueil (liste des trajets disponibles).
  */
 class HomeController
 {
+    /** Affiche la liste des trajets futurs avec places disponibles. */
     public function index(): void
     {
         $trips = Trip::getAvailableTripsWithNames();

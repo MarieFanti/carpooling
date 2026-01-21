@@ -4,7 +4,7 @@ namespace App\Models;
 use PDO;
 
 class User{
-    private static function getConnection()
+    private static function getConnection(): \PDO
     {
          $host = '127.0.0.1';
         $db   = 'carpooling';
@@ -22,21 +22,40 @@ class User{
     }
 
      /**
-     * Récupère un utilisateur à partir de son email
-     */
+ * @return array<string, mixed>|null
+ */
 
-     public static function getByEmail(string $email)
-     {
-         $pdo = self::getConnection();
-        $stmt = $pdo->prepare("SELECT * FROM employees WHERE email = :email LIMIT 1");
-        $stmt->execute(['email' => $email]);
-        return $stmt->fetch();
-     }
+    public static function getByEmail(string $email): ?array
+{
+    $pdo = self::getConnection();
 
-      public static function getAll()
-    {
-        $pdo = self::getConnection();
-        $stmt = $pdo->query("SELECT id, prenom, nom, email, role FROM users ORDER BY nom ASC");
-        return $stmt->fetchAll();
-    }
+    $stmt = $pdo->prepare("SELECT * FROM employees WHERE email = :email LIMIT 1");
+    $stmt->execute(['email' => $email]);
+
+    $user = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+    return $user ?: null;
+}
+
+
+     /**
+ * @return array<int, array<string, mixed>>
+ */
+      public static function getAll(): array
+{
+    $pdo = self::getConnection();
+
+    $stmt = $pdo->query("
+        SELECT 
+            id,
+            firstname,
+            lastname,
+            email,
+            role
+        FROM employees
+        ORDER BY lastname ASC
+    ");
+
+    return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+}
 }

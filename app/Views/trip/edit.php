@@ -1,5 +1,10 @@
+<?php
+/** @var array<int, array<string, mixed>> $agencies */
+/** @var array<string, mixed> $trip */
+/** @var array<int, string> $errors */
+?>
 
-<div class="container mt-5" style="max-width: 600px;">
+<div class="mt-5" style="max-width: 600px;">
     <h2>Edit Trip</h2>
 
     <?php if (!empty($errors)): ?>
@@ -15,7 +20,8 @@
             <label for="departure_agency_id" class="form-label">Departure Agency</label>
             <select id="departure_agency_id" name="departure_agency_id" class="form-select" required>
                 <?php foreach ($agencies as $agency): ?>
-                    <option value="<?= (int)$agency['id'] ?>" <?= $agency['id'] === $trip['departure_agency_id'] ? 'selected' : '' ?>>
+                    <option value="<?= (int)$agency['id'] ?>"
+                        <?= ((int)$agency['id'] === (int)$trip['departure_agency_id']) ? 'selected' : '' ?>>
                         <?= htmlspecialchars($agency['name']) ?>
                     </option>
                 <?php endforeach; ?>
@@ -26,7 +32,8 @@
             <label for="arrival_agency_id" class="form-label">Arrival Agency</label>
             <select id="arrival_agency_id" name="arrival_agency_id" class="form-select" required>
                 <?php foreach ($agencies as $agency): ?>
-                    <option value="<?= (int)$agency['id'] ?>" <?= $agency['id'] === $trip['arrival_agency_id'] ? 'selected' : '' ?>>
+                    <option value="<?= (int)$agency['id'] ?>"
+                        <?= ((int)$agency['id'] === (int)$trip['arrival_agency_id']) ? 'selected' : '' ?>>
                         <?= htmlspecialchars($agency['name']) ?>
                     </option>
                 <?php endforeach; ?>
@@ -36,13 +43,13 @@
         <div class="mb-3">
             <label for="departure_datetime" class="form-label">Departure Date & Time</label>
             <input type="datetime-local" class="form-control" id="departure_datetime" name="departure_datetime"
-                   value="<?= date('Y-m-d\TH:i', strtotime($trip['departure_datetime'])) ?>" required>
+                   value="<?= htmlspecialchars(date('Y-m-d\TH:i', strtotime($trip['departure_datetime']))) ?>" required>
         </div>
 
         <div class="mb-3">
             <label for="arrival_datetime" class="form-label">Arrival Date & Time</label>
             <input type="datetime-local" class="form-control" id="arrival_datetime" name="arrival_datetime"
-                   value="<?= date('Y-m-d\TH:i', strtotime($trip['arrival_datetime'])) ?>" required>
+                   value="<?= htmlspecialchars(date('Y-m-d\TH:i', strtotime($trip['arrival_datetime']))) ?>" required>
         </div>
 
         <div class="mb-3">
@@ -52,7 +59,13 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Update Trip</button>
-        <a href="index.php?page=trip_delete&id=<?= (int)$trip['id'] ?>" class="btn btn-danger"
-           onclick="return confirm('Are you sure you want to delete this trip?')">Delete</a>
+
+        <a href="index.php?page=trip-delete&id=<?= (int)$trip['id'] ?>"
+           class="btn btn-danger"
+           onclick="return confirm('Are you sure you want to delete this trip?')">
+            Delete
+        </a>
+
+        <a href="index.php?page=home" class="btn btn-secondary">Cancel</a>
     </form>
 </div>

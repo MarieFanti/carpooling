@@ -1,4 +1,4 @@
-<div class="container mt-5" style="max-width: 400px;">
+<div class="mt-5" style="max-width: 400px;">
     <h2>Login</h2>
 
     <?php if (!empty($error)): ?>

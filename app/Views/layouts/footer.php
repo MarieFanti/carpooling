@@ -1,6 +1,5 @@
-<footer class="bg-light text-center py-3 mt-4">
-    Carpooling &copy; <?= date('Y') ?>
+<footer class="border-top mt-5 py-3">
+    <div class="container text-center small text-muted">
+        Touche pas au klaxon &copy;MarieFanti <?= date('Y') ?>
+    </div>
 </footer>
-
-<!-- Bootstrap JS -->
-<script src="public/js/bootstrap.bundle.min.js"></script>
