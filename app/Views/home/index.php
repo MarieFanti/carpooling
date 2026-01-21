@@ -1,61 +1,49 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Accueil - Covoiturage</title>
-    <link href="../public/css/bootstrap.min.css" rel="stylesheet">
+    <title>Home - Carpooling</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
+
 <?php require __DIR__ . '/../layouts/header.php'; ?>
 
 <div class="container mt-4">
-    <h1>Trajets disponibles</h1>
-    <ul class="list-group mt-3">
-        <?php foreach ($trajets as $trajet): ?>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <div>
-                    <?= htmlspecialchars($trajet['agence_depart']) ?> → <?= htmlspecialchars($trajet['agence_arrivee']) ?> 
-                    (Départ : <?= $trajet['date_depart'] ?>, Places dispo : <?= $trajet['places_disponibles'] ?>)
-                </div>
-                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#trajetModal<?= $trajet['id'] ?>">
-                    Détails
-                </button>
-            </li>
+    <h1>Available trips</h1>
 
-            <!-- Modal pour chaque trajet -->
-            <div class="modal fade" id="trajetModal<?= $trajet['id'] ?>" tabindex="-1" aria-labelledby="trajetModalLabel<?= $trajet['id'] ?>" aria-hidden="true">
-              <div class="modal-dialog">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <h5 class="modal-title" id="trajetModalLabel<?= $trajet['id'] ?>">
-                        Détails du trajet : <?= htmlspecialchars($trajet['agence_depart']) ?> → <?= htmlspecialchars($trajet['agence_arrivee']) ?>
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                  </div>
-                  <div class="modal-body">
-                    <p><strong>Agence de départ :</strong> <?= htmlspecialchars($trajet['agence_depart']) ?></p>
-                    <p><strong>Date et heure de départ :</strong> <?= $trajet['date_depart'] ?></p>
-                    <p><strong>Agence d'arrivée :</strong> <?= htmlspecialchars($trajet['agence_arrivee']) ?></p>
-                    <p><strong>Date et heure d'arrivée :</strong> <?= $trajet['date_arrivee'] ?></p>
-                    <p><strong>Nombre total de places :</strong> <?= $trajet['places_total'] ?></p>
-                    <p><strong>Places disponibles :</strong> <?= $trajet['places_disponibles'] ?></p>
-                    <hr>
-                    <p><strong>Contact :</strong></p>
-                    <p>Nom : <?= htmlspecialchars($trajet['contact_nom']) ?></p>
-                    <p>Email : <?= htmlspecialchars($trajet['contact_email']) ?></p>
-                    <p>Téléphone : <?= htmlspecialchars($trajet['contact_tel']) ?></p>
-                  </div>
-                  <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-        <?php endforeach; ?>
-    </ul>
+    <?php if (empty($trips)): ?>
+        <div class="alert alert-info mt-3">
+            No trips available at the moment.
+        </div>
+    <?php else: ?>
+        <ul class="list-group mt-3">
+            <?php foreach ($trips as $trip): ?>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>From:</strong> <?= htmlspecialchars($trip['departure_agency_name']) ?>
+                        →
+                       <strong>To:</strong> <?= htmlspecialchars($trip['arrival_agency_name']) ?>
+                        <br>
+                        <strong>Departure:</strong> <?= htmlspecialchars($trip['departure_datetime']) ?><br>
+                        <strong>Arrival:</strong> <?= htmlspecialchars($trip['arrival_datetime']) ?><br>
+                        <strong>Available seats:</strong> <?= (int) $trip['available_seats'] ?>
+                    </div>
+
+                    <?php if (isset($_SESSION['user'])): ?>
+                        <a href="index.php?page=trip_details&id=<?= (int) $trip['id'] ?>"
+                           class="btn btn-info btn-sm">
+                            Details
+                        </a>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
 </div>
 
-<script src="../public/js/bootstrap.bundle.min.js"></script>
 <?php require __DIR__ . '/../layouts/footer.php'; ?>
+
+<script src="js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

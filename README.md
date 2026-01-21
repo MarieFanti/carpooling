@@ -1,1 +1,2 @@
 # carpooling
+The application follows an MVC architecture and uses English naming conventions for classes, methods, routes, and database entities in order to follow PHP community standards and ensure maintainability.

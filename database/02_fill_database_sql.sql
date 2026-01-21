@@ -52,3 +52,18 @@ INSERT INTO trips (id, departure_agency_id, arrival_agency_id, departure_datetim
 (3, 3, 4, '2025-12-16 11:00:00', '2025-12-16 12:00:00', 4, 4, 3, 3),
 (4, 4, 5, '2025-12-16 13:00:00', '2025-12-16 14:00:00', 4, 1, 4, 4),
 (5, 5, 6, '2025-12-16 15:00:00', '2025-12-16 16:00:00', 4, 3, 5, 5);
+
+-- =====================================================
+-- Add password
+-- =====================================================
+ALTER TABLE employees ADD COLUMN password VARCHAR(255) NOT NULL;
+
+-- Mettre un mot de passe pour l’admin
+UPDATE employees 
+SET password = '$2y$10$e0NRkGz9b...' 
+WHERE email = 'admin@entreprise.fr';
+
+-- Mot de passe pour un utilisateur
+UPDATE employees 
+SET password = '$2y$10$e0NRkGz9b...' 
+WHERE email = 'alexandre.martin@email.fr';
